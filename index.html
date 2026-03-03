@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    
+  <div class="calculator" id="calculator">
+    <!-- Theme Toggle --> 
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+      <span class="toggle-track">
+        <span class="toggle-thumb"></span>
+      </span>
+    </button>
+
+    <!-- Display -->
+    <div class="display">
+      <div class="expression" id="expression"></div>
+      <div class="result" id="result">0</div>
+    </div>
+
+    <!-- Keypad -->
+    <div class="keypad">
+      <!-- Row 1 -->
+      <button class="btn btn-util" data-action="clear">C</button>
+      <button class="btn btn-util" data-action="toggle-sign">±</button>
+      <button class="btn btn-util" data-action="percent">%</button>
+      <button class="btn btn-op" data-action="operator" data-value="+">+</button>
+
+      <!-- Row 2 -->
+      <button class="btn btn-num" data-action="digit" data-value="1">1</button>
+      <button class="btn btn-num" data-action="digit" data-value="2">2</button>
+      <button class="btn btn-num" data-action="digit" data-value="3">3</button>
+      <button class="btn btn-op" data-action="operator" data-value="−">−</button>
+
+      <!-- Row 3 -->
+      <button class="btn btn-num" data-action="digit" data-value="4">4</button>
+      <button class="btn btn-num" data-action="digit" data-value="5">5</button>
+      <button class="btn btn-num" data-action="digit" data-value="6">6</button>
+      <button class="btn btn-op" data-action="operator" data-value="×">×</button>
+
+      <!-- Row 4 -->
+      <button class="btn btn-num" data-action="digit" data-value="7">7</button>
+      <button class="btn btn-num" data-action="digit" data-value="8">8</button>
+      <button class="btn btn-num" data-action="digit" data-value="9">9</button>
+      <button class="btn btn-op" data-action="operator" data-value="÷">÷</button>
+
+      <!-- Row 5 -->
+      <button class="btn btn-num" data-action="digit" data-value="0">0</button>
+      <button class="btn btn-num" data-action="decimal">.</button>
+      <button class="btn btn-eq" data-action="equals" colspan="2">=</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

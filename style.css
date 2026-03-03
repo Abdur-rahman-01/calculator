@@ -1,0 +1,270 @@
+/* ─── Reset & Base ─────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --teal:        #4ecdc4;
+  --teal-dark:   #2db5ac;
+  --teal-muted:  #b2e8e5;
+  --teal-deep:   #1a6e6a;
+
+  --bg:          #f0f9f8;
+  --card:        #ffffff;
+  --num-bg:      #f4f4f4;
+  --util-bg:     #e8f7f6;
+  --op-bg:       #c8eeeb;
+  --op-active:   var(--teal);
+  --eq-bg:       var(--teal);
+
+  --text-primary: #1a1a1a;
+  --text-muted:   #888;
+  --text-op:      #1a6e6a;
+  --text-eq:      #ffffff;
+
+  --shadow:       0 24px 60px rgba(78,205,196,0.18), 0 4px 16px rgba(0,0,0,0.06);
+  --radius-card:  28px;
+  --radius-btn:   16px;
+  --gap:          10px;
+
+  --font-main: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --transition: 0.18s ease;
+}
+
+/* Dark theme */
+body.dark {
+  --bg:          #0d0d0d;
+  --card:        #111111;
+  --num-bg:      #1c1c1c;
+  --util-bg:     #1a2a29;
+  --op-bg:       #0f2e2c;
+  --op-active:   var(--teal-deep);
+  --eq-bg:       var(--teal-deep);
+
+  --text-primary: #f0f0f0;
+  --text-muted:   #4ecdc4;
+  --text-op:      #4ecdc4;
+  --text-eq:      #e0faf8;
+
+  --shadow:       0 24px 60px rgba(0,0,0,0.5), 0 4px 16px rgba(78,205,196,0.08);
+}
+
+/* ─── Layout ────────────────────────────────────── */
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  transition: background var(--transition);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 30% 20%, rgba(78,205,196,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(78,205,196,0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Calculator Card ───────────────────────────── */
+.calculator {
+  position: relative;
+  z-index: 1;
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 28px 24px 24px;
+  width: 320px;
+  transition: background var(--transition), box-shadow var(--transition);
+  border: 1px solid rgba(78,205,196,0.12);
+}
+
+/* ─── Theme Toggle ──────────────────────────────── */
+.theme-toggle {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-track {
+  display: block;
+  width: 36px;
+  height: 20px;
+  background: var(--op-bg);
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.25s;
+  border: 1.5px solid rgba(78,205,196,0.3);
+}
+
+.toggle-thumb {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--teal);
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.25s;
+  box-shadow: 0 1px 4px rgba(78,205,196,0.4);
+}
+
+body.dark .toggle-thumb {
+  transform: translateX(16px);
+}
+
+/* ─── Display ───────────────────────────────────── */
+.display {
+  text-align: right;
+  padding: 12px 4px 20px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.expression {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--teal);
+  letter-spacing: 0.03em;
+  min-height: 18px;
+  margin-bottom: 4px;
+  transition: color var(--transition);
+  word-break: break-all;
+}
+
+.result {
+  font-family: var(--font-main);
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -2px;
+  transition: color var(--transition), font-size 0.1s;
+  word-break: break-all;
+}
+
+.result.small  { font-size: 36px; letter-spacing: -1px; }
+.result.xsmall { font-size: 26px; letter-spacing: -0.5px; }
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.result.pop {
+  animation: pop 0.18s ease;
+}
+
+/* ─── Keypad ────────────────────────────────────── */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: var(--gap);
+}
+
+/* ─── Buttons – Base ────────────────────────────── */
+.btn {
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 400;
+  border: none;
+  border-radius: var(--radius-btn);
+  height: 62px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), transform 0.1s, box-shadow 0.1s;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.93);
+}
+
+/* Number buttons */
+.btn-num {
+  background: var(--num-bg);
+  color: var(--text-primary);
+}
+
+/* Utility buttons (C ± %) */
+.btn-util {
+  background: var(--util-bg);
+  color: var(--teal-deep);
+}
+
+body.dark .btn-util { color: var(--teal); }
+
+/* Operator buttons */
+.btn-op {
+  background: var(--op-bg);
+  color: var(--text-op);
+  font-size: 20px;
+}
+
+.btn-op.active {
+  background: var(--op-active);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(78,205,196,0.35);
+}
+
+/* Equals button */
+.btn-eq {
+  grid-column: 3 / 5;
+  background: var(--eq-bg);
+  color: var(--text-eq);
+  font-size: 22px;
+  border-radius: var(--radius-btn);
+  box-shadow: 0 4px 18px rgba(78,205,196,0.3);
+  letter-spacing: 1px;
+}
+
+/* Ripple */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(78,205,196,0.25);
+  transform: scale(0);
+  animation: ripple-anim 0.4s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ─── Error state ───────────────────────────────── */
+.result.error {
+  color: #e05555;
+  font-size: 28px;
+  letter-spacing: 0;
+}
